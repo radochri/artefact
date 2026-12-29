@@ -12,6 +12,9 @@ Liens directs : `#fuites`, `#cve`, `#pannes`, `#echeances`, `#phishing`. Le bout
 
 ## Données
 
+**Actualisations automatiques supprimées le 29/12/2026**, au profit de [CyberAlert](https://github.com/radochri/cyberalert).
+Seules les pannes restent interrogées en direct. Le tableau ci-dessous décrit l'ancien fonctionnement.
+
 | Vue | Fichier | Actualisation |
 |---|---|---|
 | Fuites | `fuites.txt` | Une ligne par incident ; la première ligne, `#maj`, porte la date de la dernière vérification |
