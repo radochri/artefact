@@ -6,7 +6,7 @@ pannes de services, fins de support et phishing en Belgique. Page statique, sans
 ## Mise en ligne
 
 **Settings → Pages → Build and deployment** : source **Deploy from a branch**, branche `main`, dossier `/ (root)`.
-La page est ensuite servie sur `https://radochri.github.io/artefact/`.
+La page est servie sur `https://iosys.be/` (fichier `CNAME`, zone DNS chez OVHcloud).
 
 Liens directs : `#fuites`, `#cve`, `#pannes`, `#echeances`, `#phishing`. Le bouton **Alternance** relance le défilement.
 
