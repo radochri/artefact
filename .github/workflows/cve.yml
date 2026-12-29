@@ -1,0 +1,27 @@
+name: Actualisation CVE et alertes CERT-FR
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: actualisation-cve
+jobs:
+  actualiser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vulnérabilités (NVD, CISA KEV, EPSS)
+        run: python3 outils/maj_cve.py
+      - name: Alertes CERT-FR
+        run: python3 outils/maj_alertes.py || echo "::warning::Alertes CERT-FR non actualisées"
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cve.json alertes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualisation CVE"
+          git pull --rebase
+          git push
