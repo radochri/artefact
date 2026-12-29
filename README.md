@@ -14,7 +14,7 @@ Liens directs : `#fuites`, `#cve`, `#pannes`. Le bouton **Alternance** relance l
 
 | Vue | Fichier | Actualisation |
 |---|---|---|
-| Fuites | `fuites.txt` | Une ligne par incident ; la première ligne, `#maj`, porte la date |
+| Fuites | `fuites.txt` | Une ligne par incident ; la première ligne, `#maj`, porte la date de la dernière vérification |
 | CVE | `cve.json` | GitHub Actions, toutes les 3 heures (`outils/maj_cve.py`) |
 | Alertes CERT-FR | `alertes.json` | GitHub Actions, toutes les 3 heures (`outils/maj_alertes.py`) |
 | Pannes | aucun | Interrogées en direct par le navigateur, toutes les 2 minutes |
