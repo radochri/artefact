@@ -101,6 +101,11 @@ li:nth-child(even):not(.head){background:var(--pan)}
 .ec .pt{background:var(--pan);padding:.7rem .9rem;display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}.ec .pt strong{font-size:1.3rem}
 @media(min-width:1100px){.bar button{padding:0 .6rem}.bar .count{white-space:nowrap;font-size:1.15rem}.ec .dash{align-content:space-between}.ec .al{grid-template-columns:4.7rem minmax(0,1fr)}.ec .list li{grid-template-columns:4.8rem minmax(0,1fr) 9.6rem 9.6rem 11rem}.ec li .n{order:0}.ec .t{grid-column:auto}}
 /* Vue Phishing */
+.tel{display:grid;gap:.8rem}.tel[hidden],.ph .list[hidden]{display:none}.tel .tt{margin:.8rem 0 0}.tel .tb{background:var(--pan);padding:1rem 1.2rem}.tel h2{font-size:1.25rem}
+.tel p,.tel dl,.tel ul{margin:0}.tel .gr{margin-top:.7rem;font-size:1.1rem;color:var(--soft)}.tel .gr b{display:block;font-size:2rem;line-height:1.1;color:var(--ink)}.tel .so{margin-top:.9rem;color:var(--soft);font-size:.9rem}
+.tel dt{font-weight:600;font-size:1.15rem;margin-top:.6rem}.tel dd{margin:.1rem 0 0;color:var(--soft);font-size:1.1rem;line-height:1.35}
+.tel .tb ul{display:grid;gap:.8rem;margin-top:.7rem}.tel .tb ul li{display:block;border:0;border-left:.25rem solid var(--slate);padding:0 0 0 .9rem;height:auto;background:none!important;font-size:1.15rem;line-height:1.35}
+@media(min-width:1100px){.tel{flex:1 1 0;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1rem}.tel .tt{display:none}.tel .tb{overflow:hidden;padding:.8rem 1.2rem}.tel dt{margin-top:.45rem}.tel .tb ul li>*{white-space:normal;overflow:visible}}
 .ph li{grid-template-columns:auto auto minmax(0,1fr)}.ph li .n,.ph li .k{grid-column:1/-1}.ph li .n{order:-2}.ph li .k{order:-1}
 .ph ol{margin:0;padding:0;list-style:none;display:grid;gap:.5rem}.ph ol li{display:block;border:0;padding:0 0 0 1rem;border-left:.25rem solid var(--slate);height:auto;font-size:1.05rem;line-height:1.35;background:none!important}
 .ph ol b,.ph .cs b{white-space:nowrap}.ph .cs{background:var(--pan);padding:.7rem .9rem;display:grid;gap:.3rem;font-size:1.05rem}
@@ -187,6 +192,13 @@ li:nth-child(even):not(.head){background:var(--pan)}
 <div id="h-tools" class="tools" hidden><div class="g"><input type="search" id="h-q" placeholder="Rechercher" aria-label="Rechercher un nom ou un scénario">
 <select id="h-c" aria-label="Canal"><option value="">Tous les canaux</option></select></div></div>
 <ul id="h-list" class="list"></ul>
+<div id="h-tel" class="tel">
+<h2 class="tt">Appels frauduleux en Belgique</h2>
+<div class="tb"><h2>Les chiffres, 1er semestre 2026</h2><p class="gr"><b>103 millions</b> d'appels frauduleux bloqués ou anonymisés</p><p class="gr"><b>Plus de 70 %</b> affichaient un numéro belge usurpé</p><p class="gr"><b>7,2 millions</b> de SMS frauduleux interceptés</p><p class="so">Source : <a href="https://www.ibpt.be/consommateurs/telephonie-internet-tv/fraudes-dans-les-telecoms" target="_blank" rel="noopener">IBPT</a>, septembre 2026</p></div>
+<div class="tb"><h2>Les scénarios</h2><dl><dt>Faux policier</dt><dd>Il parle de vol ou de piratage, puis envoie un «&nbsp;collègue&nbsp;» chez vous.</dd><dt>Fausse banque ou Card Stop</dt><dd>Il veut bloquer une transaction et demande un code ou votre carte.</dd><dt>Faux itsme</dt><dd>Il vous fait valider une demande que vous n'avez pas lancée.</dd><dt>Appel manqué étranger</dt><dd>Une seule sonnerie, pour vous faire rappeler un numéro coûteux.</dd></dl></div>
+<div class="tb"><h2>Bon à savoir</h2><ul><li>Un numéro belge affiché ne prouve rien : il peut être usurpé.</li><li>Un numéro <b>070</b>, <b>078</b> ou <b>0800</b> sert à recevoir des appels. S'il vous appelle, raccrochez.</li><li>Card Stop répond au <b>078 170 170</b>. C'est vous qui l'appelez.</li></ul></div>
+<div class="tb"><h2>Se protéger</h2><ul><li>Raccrochez, puis rappelez le numéro officiel que vous connaissez.</li><li>Filtrez les appels : <b>Orange Téléphone</b> (gratuit pour les clients Orange) ou le filtre de votre téléphone.</li><li>Démarchage : inscrivez-vous sur <b>dncm.be</b> («&nbsp;Ne m'appelez plus&nbsp;»).</li><li>Signalez l'arnaque sur <b>fraud.safeonweb.be</b>.</li></ul></div>
+</div>
 </section>
 </div>
 <script>
@@ -428,10 +440,11 @@ const apply=text=>{const L=text.trim().split('\n'),head=L[0].startsWith('#maj ')
  const kept=$('c').value;$('c').length=1;tot(can).forEach(([k])=>$('c').add(new Option(k,k)));$('c').value=kept;if($('c').selectedIndex<0)$('c').value=''};
 const dash=()=>{$('figs').innerHTML=[[D.filter(x=>age(x.d)<7).length,'en 7 jours','hot'],[D.filter(x=>age(x.d)<30).length,'en 30 jours'],[D.filter(x=>age(x.d)<90).length,'en 90 jours'],[D.length,'campagnes']].map(([n,l,c])=>`<div class="${c||''}"><b>${n}</b><span>${l}</span></div>`).join('')};
 const row=x=>`<li><span class="d">${age(x.d)<7?'<b>'+dt(x.d)+'</b>':dt(x.d)}</span><a class="n" href="${esc(x.u)}" title="${esc(x.o)}" target="_blank" rel="noopener">${esc(x.o)}</a><span class="se">${esc(x.c)}</span><span class="k" title="${esc(x.s)}">${esc(x.s)}</span><span class="se">${esc(x.src)}</span></li>`;
-const draw=()=>{const q=norm($('q').value.trim()),big=innerWidth>=1100,L=D.filter(x=>(!$('c').value||can(x).includes($('c').value))&&(!q||norm([x.o,x.s,x.k].join(' ')).includes(q)));
+const draw=()=>{$('list').hidden=false;$('tel').hidden=innerWidth>=1100;const q=norm($('q').value.trim()),big=innerWidth>=1100,L=D.filter(x=>(!$('c').value||can(x).includes($('c').value))&&(!q||norm([x.o,x.s,x.k].join(' ')).includes(q)));
  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize),per=big?Math.max(4,Math.floor(($('list').clientHeight-1.6*rem)/(2.15*rem))):L.length||1,P=Math.max(1,Math.ceil(L.length/per));
- pages=P;pg=(pg%P+P)%P;
- $('count').textContent=L.length?L.length+' campagne'+(L.length>1?'s':'')+(P>1?', page '+(pg+1)+'/'+P:''):'Aucune campagne pour ces filtres';
+ // Grand écran : les appels frauduleux occupent la dernière page ; sinon ils suivent la liste
+ const T=big?P+1:P;pages=T;pg=(pg%T+T)%T;const tel=big&&pg===P;$('list').hidden=tel;$('tel').hidden=big&&!tel;
+ $('count').textContent=tel?'Appels, page '+T+'/'+T:L.length?L.length+' campagne'+(L.length>1?'s':'')+(T>1?', page '+(pg+1)+'/'+T:''):'Aucune campagne pour ces filtres';if(tel)return;
  $('list').innerHTML='<li class="head"><span>Signalée</span><span>Nom utilisé</span><span>Canal</span><span>Scénario</span><span>Source</span></li>'+L.slice(pg*per,pg*per+per).map(row).join('')};
 const go=n=>{pg+=n;at=Date.now();draw()},reset=()=>{pg=0;at=Date.now();draw()};
 ['q','c'].forEach(i=>$(i).addEventListener('input',reset));
@@ -440,8 +453,8 @@ $('play').addEventListener('click',()=>{run=!run;at=Date.now();$('play').textCon
 $('flt').addEventListener('click',()=>{const h=$('tools').hidden=!$('tools').hidden;$('flt').setAttribute('aria-expanded',!h);draw()});
 addEventListener('keydown',e=>{if(TV.view!=='h'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 addEventListener('resize',()=>{if(TV.view==='h')draw()});
-// Une page tient en général : 30 secondes pour la lire
-setInterval(()=>{if(TV.view==='h'&&run&&innerWidth>=1100&&Date.now()-at>=(pages>1?15000:30000)){if(pg+1>=pages&&TV.end('h'))return;go(1)}},1000);
+// 25 secondes par page : plus de texte à lire que dans les autres vues
+setInterval(()=>{if(TV.view==='h'&&run&&innerWidth>=1100&&Date.now()-at>=25000){if(pg+1>=pages&&TV.end('h'))return;go(1)}},1000);
 $('full').addEventListener('click',()=>{const e=document.documentElement;try{const p=document.fullscreenElement?document.exitFullscreen():e.requestFullscreen();if(p)p.catch(()=>{$('full').textContent='Utilisez F11'})}catch(_){$('full').textContent='Utilisez F11'}});
 const go0=()=>fetch('phishing.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{apply(t);if(!TV.has('h'))TV.add('h',()=>{dash();reset()});else if(TV.view==='h'){dash();draw()}}).catch(()=>{if(!D.length)$('count').textContent='Données illisibles. Nouvel essai dans 10 minutes.'});
 go0();setInterval(go0,6e5);

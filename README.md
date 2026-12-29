@@ -26,6 +26,7 @@ La page relit ces fichiers toutes les 10 minutes, sans rechargement. Pour lancer
 
 ## À savoir
 
+- La page « Appels frauduleux » de la vue Phishing est un texte fixe dans `index.html` (chiffres IBPT du 1er semestre 2026).
 - Les tests d'accès de la vue Pannes sont faits depuis le poste qui affiche la page.
 - L'historique de 24 heures des pannes est propre à ce navigateur.
 - GitHub suspend les actualisations planifiées d'un dépôt public après 60 jours sans activité.
