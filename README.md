@@ -1,14 +1,14 @@
 # Tableau de bord Christophe Radoux
 
-Écran mural à quatre vues en alternance : fuites de données en Belgique, vulnérabilités (CVE) prioritaires,
-pannes de services et fins de support. Page statique, sans installation : elle s'ouvre dans un navigateur.
+Écran mural à cinq vues en alternance : fuites de données en Belgique, vulnérabilités (CVE) prioritaires,
+pannes de services, fins de support et phishing en Belgique. Page statique, sans installation : elle s'ouvre dans un navigateur.
 
 ## Mise en ligne
 
 **Settings → Pages → Build and deployment** : source **Deploy from a branch**, branche `main`, dossier `/ (root)`.
 La page est ensuite servie sur `https://radochri.github.io/artefact/`.
 
-Liens directs : `#fuites`, `#cve`, `#pannes`, `#echeances`. Le bouton **Alternance** relance le défilement.
+Liens directs : `#fuites`, `#cve`, `#pannes`, `#echeances`, `#phishing`. Le bouton **Alternance** relance le défilement.
 
 ## Données
 
@@ -18,6 +18,7 @@ Liens directs : `#fuites`, `#cve`, `#pannes`, `#echeances`. Le bouton **Alternan
 | CVE | `cve.json` | GitHub Actions, toutes les 3 heures (`outils/maj_cve.py`) |
 | Alertes CERT-FR | `alertes.json` | GitHub Actions, toutes les 3 heures (`outils/maj_alertes.py`) |
 | Échéances | `echeances.json` | GitHub Actions, toutes les 3 heures (`outils/maj_echeances.py`, liste `PRODUITS` modifiable) |
+| Phishing | `phishing.txt` | Une ligne par campagne : date, nom utilisé, canal, scénario, thème, source, lien ; `#maj` porte la date de vérification |
 | Pannes | aucun | Interrogées en direct par le navigateur, toutes les 2 minutes |
 
 La page relit ces fichiers toutes les 10 minutes, sans rechargement. Pour lancer une actualisation à la main :
